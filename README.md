@@ -6,6 +6,10 @@ A web-based club management platform for padel clubs, designed to streamline pla
 
 [Add your Netlify/Vercel URL here]
 
+## Preview
+
+[Add your Netlify/Vercel URL here]
+
 ## Features
 
 * Secure admin authentication using Supabase
