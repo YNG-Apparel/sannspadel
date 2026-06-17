@@ -1,50 +1,96 @@
 # Sanns Padel Club Management
 
-A simple, responsive club management web application built with vanilla HTML, CSS, JavaScript, and Supabase.
+A web-based club management platform for padel clubs, designed to streamline player management, session scheduling, booking tracking, and payment administration.
+
+## Live Demo
+
+[Add your Netlify/Vercel URL here]
 
 ## Features
-- Admin authentication with Supabase
-- Dashboard with session summaries
-- Player management
-- Session scheduling
-- Player assignment and booking tracking
-- Payment status management
-- Responsive sidebar dashboard layout
-- Dark mode support
-- Weekly calendar view
+
+* Secure admin authentication using Supabase
+* Player management system
+* Session scheduling and calendar management
+* Player assignment and booking tracking
+* Payment status monitoring
+* Revenue tracking dashboard
+* Weekly calendar view
+* Responsive dashboard interface
+* Dark mode support
+
+## Technologies Used
+
+* HTML5
+* CSS3
+* JavaScript (ES6)
+* Supabase Authentication
+* Supabase PostgreSQL
+* Netlify
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Session Management
+
+![Sessions](screenshots/sessions.png)
+
+### Player Management
+
+![Players](screenshots/players.png)
 
 ## Project Structure
-- `login.html` - admin sign-in page
-- `dashboard.html` - main app shell and data management UI
-- `styles.css` - global styles, responsive layout, dark mode support
-- `scripts/` - modular JavaScript files
-- `supabase-schema.sql` - database schema for Supabase
 
-## Setup Instructions
+```text
+scripts/
+├── auth.js
+├── bookings.js
+├── dashboard.js
+├── login.js
+├── players.js
+├── sessions.js
+├── supabase.js
+├── ui.js
+└── utils.js
+```
 
-1. Create a new Supabase project at https://app.supabase.io
-2. Open the SQL editor and run `supabase-schema.sql`
-3. Copy your Supabase project URL and anon key
-4. Open `scripts/supabase.js` and replace the placeholder values with your project credentials
-5. Host the app with a static file server or local development server
+## Database
 
-### Run locally
+Database schema is included in:
 
-You can use any static server. Example with Python:
+```text
+supabase-schema.sql
+```
 
-```powershell
+The application uses Supabase for:
+
+* Authentication
+* Player management
+* Session scheduling
+* Booking tracking
+* Payment records
+
+## Local Development
+
+1. Create a Supabase project
+2. Run `supabase-schema.sql`
+3. Configure credentials in `scripts/supabase.js`
+4. Start a local server
+
+Example:
+
+```bash
 python -m http.server 4173
 ```
 
-Then open `http://localhost:4173/login.html` in your browser.
+Open:
 
-## Supabase Notes
-- Use Supabase Auth to register admin users
-- Existing profile metadata is stored in the `profiles` table
-- Session bookings and payments are tracked using `bookings` and `payments`
+```text
+http://localhost:4173/login.html
+```
 
-## Recommended Workflow
-1. Log in as admin from `login.html`
-2. Create or edit sessions
-3. Add players and assign them to sessions
-4. Track payment status and view revenue on the dashboard
+## Author
+
+Yelivio
