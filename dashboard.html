@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanns Padel Club Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dashboard-page">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <h2>Sanns Padel</h2>
+          <p>Club management</p>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-link active" data-view="dashboardSection">
+            Dashboard
+          </button>
+          <button class="nav-link" data-view="sessionsSection">Sessions</button>
+          <button class="nav-link" data-view="playersSection">Players</button>
+          <button class="nav-link" data-view="calendarSection">Calendar</button>
+          <button class="nav-link" data-view="reportsSection">Reports</button>
+          <button class="nav-link" data-view="settingsSection">Settings</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="toggleTheme" class="button button-secondary">
+            Toggle theme
+          </button>
+          <button id="signOutButton" class="button button-ghost">
+            Sign out
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p>
+              Manage sessions, players, bookings, and payments from one place.
+            </p>
+          </div>
+        </header>
+
+        <section id="dashboardSection" class="panel active">
+          <div class="panel-grid">
+            <article class="card summary-card">
+              <h3>Today's sessions</h3>
+              <span id="todaySessionsCount">0</span>
+            </article>
+            <article class="card summary-card">
+              <h3>Upcoming sessions</h3>
+              <span id="upcomingSessionsCount">0</span>
+            </article>
+            <article class="card summary-card">
+              <h3>Unpaid players</h3>
+              <span id="unpaidPlayersCount">0</span>
+            </article>
+            <article class="card summary-card">
+              <h3>Monthly revenue</h3>
+              <span id="monthlyRevenue">$0.00</span>
+            </article>
+          </div>
+
+          <div class="section-block">
+            <div class="section-header">
+              <h2>Today's schedule</h2>
+              <button id="openSessionModal" class="button button-primary">
+                New session
+              </button>
+            </div>
+            <div class="table-card">
+              <input
+                id="dashboardSearch"
+                type="search"
+                placeholder="Search sessions or courts"
+                class="table-search"
+              />
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Session</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Court</th>
+                    <th>Category</th>
+                    <th>Players</th>
+                  </tr>
+                </thead>
+                <tbody id="todaySessionsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sessionsSection" class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Session management</h2>
+              <p>Create, edit, and delete court sessions.</p>
+            </div>
+            <button id="openSessionModalAlt" class="button button-primary">
+              Add session
+            </button>
+          </div>
+          <div class="table-card">
+            <input
+              id="sessionsSearch"
+              type="search"
+              placeholder="Filter by court, category, or title"
+              class="table-search"
+            />
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Court</th>
+                  <th>Category</th>
+                  <th>Players</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sessionsTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="playersSection" class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Players</h2>
+              <p>Manage player profiles and skill levels.</p>
+            </div>
+            <button id="openPlayerModal" class="button button-primary">
+              Add player
+            </button>
+          </div>
+          <div class="table-card">
+            <input
+              id="playersSearch"
+              type="search"
+              placeholder="Filter players by name or skill level"
+              class="table-search"
+            />
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Skill</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="playersTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="calendarSection" class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Weekly schedule</h2>
+              <p>See sessions by weekday and court.</p>
+            </div>
+          </div>
+          <div class="calendar-grid" id="weekCalendar"></div>
+        </section>
+
+        <section id="reportsSection" class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Payments & reports</h2>
+              <p>Track unpaid players, revenue, and booking details.</p>
+            </div>
+          </div>
+          <div class="table-card">
+            <div class="reports-filters">
+              <input
+                id="bookingSearch"
+                type="search"
+                placeholder="Search by player, session, or status"
+                class="table-search"
+              />
+
+              <div class="date-filter">
+                <input type="date" id="reportDate" />
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Session</th>
+                  <th>Status</th>
+                  <th>Attendance</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookingTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="settingsSection" class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Settings</h2>
+              <p>Adjust preferences for your admin dashboard.</p>
+            </div>
+          </div>
+          <div class="card settings-card">
+            <label class="setting-row">
+              <span>Dark mode</span>
+              <button id="toggleThemeSettings" class="button button-secondary">
+                Change theme
+              </button>
+            </label>
+            <p class="hint">Your theme preference is saved locally.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Session Modal -->
+    <div class="modal" id="sessionModal" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="sessionModalTitle">New session</h2>
+          <button class="button-close" data-close="sessionModal">×</button>
+        </div>
+        <form id="sessionForm" class="modal-form">
+          <input type="hidden" id="sessionId" />
+          <label for="sessionTitle">Title</label>
+          <input
+            type="text"
+            id="sessionTitle"
+            required
+            placeholder="Tuesday beginners"
+          />
+
+          <label for="sessionDate">Date</label>
+          <input type="date" id="sessionDate" required />
+
+          <div class="split-inputs">
+            <div>
+              <label for="sessionStart">Start time</label>
+              <input type="time" id="sessionStart" required />
+            </div>
+
+            <div>
+              <label for="sessionEnd">End time</label>
+              <input type="time" id="sessionEnd" required />
+            </div>
+          </div>
+
+          <label for="sessionCourt">Court</label>
+          <input type="text" id="sessionCourt" required placeholder="Court 1" />
+
+          <label for="sessionCategory">Category</label>
+          <select id="sessionCategory" required>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Pro">Pro</option>
+          </select>
+
+          <div class="split-inputs">
+            <div>
+              <label for="sessionCapacity">Max players</label>
+              <input
+                type="number"
+                id="sessionCapacity"
+                min="1"
+                max="20"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="sessionPrice">Price</label>
+              <input
+                type="number"
+                id="sessionPrice"
+                min="0"
+                step="0.01"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="button button-ghost"
+              data-close="sessionModal"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="button button-primary">
+              Save session
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Player Modal -->
+    <div class="modal" id="playerModal" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="playerModalTitle">New player</h2>
+          <button class="button-close" data-close="playerModal">×</button>
+        </div>
+        <form id="playerForm" class="modal-form">
+          <input type="hidden" id="playerId" />
+          <label for="playerName">
+            Full name
+            <input type="text" id="playerName" />
+          </label>
+
+          <label for="playerPhone">Phone</label>
+          <input type="tel" id="playerPhone" placeholder="+1234567890" />
+
+          <label for="playerSkill">Skill level</label>
+          <select id="playerSkill" required>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Pro">Pro</option>
+          </select>
+
+          <label for="playerNotes">Notes</label>
+          <textarea
+            id="playerNotes"
+            rows="3"
+            placeholder="Add membership notes..."
+          ></textarea>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="button button-ghost"
+              data-close="playerModal"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="button button-primary">
+              Save player
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="bookingModalTitle">Assign player</h2>
+          <button class="button-close" data-close="bookingModal">×</button>
+        </div>
+        <form id="bookingForm" class="modal-form">
+          <input type="hidden" id="bookingId" />
+          <input type="hidden" id="bookingSessionId" />
+          <label for="bookingPlayer">Player</label>
+          <select id="bookingPlayer" required></select>
+
+          <label for="bookingStatus">Payment status</label>
+          <select id="bookingStatus" required>
+            <option value="unpaid">Unpaid</option>
+            <option value="partial">Partial</option>
+            <option value="paid">Paid</option>
+          </select>
+
+          <label for="bookingAttendance">Attendance</label>
+          <select id="bookingAttendance" required>
+            <option value="pending">Pending</option>
+            <option value="present">Present</option>
+            <option value="absent">Absent</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="button button-ghost"
+              data-close="bookingModal"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="button button-primary">
+              Assign player
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Session Players Modal -->
+    <div class="modal" id="sessionPlayersModal" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="sessionPlayersModalTitle">Players in session</h2>
+          <button class="button-close" data-close="sessionPlayersModal">
+            ×
+          </button>
+        </div>
+        <div class="modal-form">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Skill</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="sessionPlayersTableBody"></tbody>
+          </table>
+        </div>
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="button button-primary"
+            data-close="sessionPlayersModal"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script type="module" src="scripts/dashboard.js"></script>
+  </body>
+</html>

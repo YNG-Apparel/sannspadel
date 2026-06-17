@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanns Padel Admin Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="brand-panel">
+          <h1>Sanns Padel</h1>
+          <p>SILAHKAN DI ATUR YIYI</p>
+        </div>
+        <form id="loginForm" class="form-card">
+          <label for="username">Username</label>
+          <input id="email" type="text" placeholder="Username" required />
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="••••••••"
+            required
+          />
+
+          <button type="submit" class="button button-primary">Sign in</button>
+          <p class="form-note">Use your Supabase auth email and password.</p>
+        </form>
+      </div>
+    </div>
+    <script type="module" src="scripts/login.js"></script>
+  </body>
+</html>
