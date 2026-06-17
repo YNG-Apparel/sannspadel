@@ -4,11 +4,15 @@ A web-based club management platform for padel clubs, designed to streamline pla
 
 ## Live Demo
 
-[Add your Netlify/Vercel URL here]
+https://sannspadel.netlify.app/login.html
 
-## Preview
+## Screenshots
 
-[Add your Netlify/Vercel URL here]
+### Login
+![Login](Screenshots 1.png)
+
+### Dashboard
+![Dashboard](Screenshots 2.png)
 
 ## Features
 
